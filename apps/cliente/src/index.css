@@ -1,0 +1,32 @@
+@import './estilo/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a[href],
+summary {
+  min-height: var(--alvo-toque);
+  max-width: 100%;
+}
+
+:where(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea {
+  min-height: var(--alvo-toque);
+  font-size: max(1em, 16px);
+}

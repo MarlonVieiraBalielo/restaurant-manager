@@ -1,0 +1,116 @@
+@import '@fontsource-variable/fraunces';
+/*
+ * Tokens do app da equipe: tema claro, cores por significado, escala de texto.
+ * Regra: telas usam só estes nomes (nada de cor ou tamanho solto no CSS).
+ */
+:root {
+  /* Papel creme, com a mesma identidade do cardápio */
+  --fundo: #f7f2ea;
+  --superficie: #fffdf9;
+  --superficie-2: #efe7da;
+  --borda: #e2d8c8;
+
+  /* Texto */
+  --texto: #2b2420;
+  --texto-suave: #6f6358;
+  --texto-apagado: #695d52;
+
+  /* Cores com significado (cor forte + fundo discreto) */
+  --destaque: #8c2f2b; /* marca: ação principal, chamado novo */
+  --destaque-fundo: #f3e3df;
+  --destaque-texto: #fffdf9;
+  --sucesso: #3f6b3a; /* confirmar, em turno, atendido */
+  --sucesso-fundo: #e6efe3;
+  --sucesso-escuro: #fffdf9; /* texto sobre botão verde */
+  --alerta: #815107; /* aguardando, observação, atenção */
+  --alerta-fundo: #f6ead2;
+  --perigo: #b3261e; /* recusar, remover, erro */
+  --perigo-fundo: #f8e1de;
+  --info: #2f5d8a;
+  --info-fundo: #e1eaf3;
+
+  /* Nomes antigos (usados pelo seletor de opções compartilhado) */
+  --preco: var(--sucesso);
+  --preco-fundo: var(--sucesso-fundo);
+  --selo: var(--alerta);
+  --selo-video: var(--destaque);
+
+  /* Escala de texto: só estes tamanhos */
+  --t-xs: 12px; /* selos, legendas */
+  --t-sm: 14px; /* texto de apoio, avisos */
+  --t-md: 16px; /* texto normal, botões */
+  --t-lg: 18px; /* nome da mesa, totais */
+  --t-xl: 22px; /* título de tela */
+  --t-2xl: 30px; /* login */
+
+  /* Espaços e cantos */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --raio-pequeno: 8px;
+  --raio: 12px;
+  --raio-grande: 18px;
+  --sombra: 0 2px 8px rgb(24 40 30 / 8%);
+  --fonte-titulo: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --fonte-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --alvo-toque: 44px;
+  color-scheme: light;
+  font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--t-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.aviso-tela {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  text-align: center;
+}
+
+.aviso-tela button {
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  border: 0;
+  border-radius: var(--raio);
+  padding: var(--e-3) var(--e-5);
+  font-weight: 600;
+}
+
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.icone {
+  flex-shrink: 0;
+  vertical-align: -3px;
+}

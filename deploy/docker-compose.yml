@@ -1,0 +1,86 @@
+# Produção no servidor (pasta ~/cardapio). Segredos no .env ao lado (nunca no git).
+# Sobe: docker compose up -d   ·   Logs: docker compose logs -f api
+name: cardapio
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cardapio
+      POSTGRES_PASSWORD: ${DB_SENHA:?defina DB_SENHA no .env}
+      POSTGRES_DB: cardapio
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cardapio"]
+      interval: 5s
+      retries: 20
+
+  api:
+    image: cardapio-api:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://cardapio:${DB_SENHA}@db:5432/cardapio
+      PORT: 3000
+      ARQUIVOS_DIR: /arquivos
+    volumes:
+      - arquivos:/arquivos
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health/pronto"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: cardapio-web:latest
+    restart: unless-stopped
+    # Só local: quem expõe para a internet é o túnel da Cloudflare.
+    ports:
+      - "127.0.0.1:8160:80"
+    volumes:
+      # Logo e fotos enviados pela API (só leitura aqui).
+      - arquivos:/srv/arquivos:ro
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Backup diário às 03:30 em ./backups (banco + arquivos enviados), 14 dias.
+  # Backup na hora: docker compose exec backup sh /backup.sh agora
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      PGPASSWORD: ${DB_SENHA}
+      TZ: America/Sao_Paulo
+      BACKUP_HORA: ${BACKUP_HORA:-03:30}
+      BACKUP_DIAS: ${BACKUP_DIAS:-14}
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ./backups:/backups
+      - arquivos:/arquivos:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  monitor:
+    image: alpine:3.22
+    restart: unless-stopped
+    entrypoint: ["sh", "-c", "apk add --no-cache curl && exec sh /monitor.sh"]
+    environment:
+      MONITOR_URL_PUBLICA: ${MONITOR_URL_PUBLICA:-}
+      MONITOR_TELEGRAM_TOKEN: ${MONITOR_TELEGRAM_TOKEN:-}
+      MONITOR_TELEGRAM_CHAT: ${MONITOR_TELEGRAM_CHAT:-}
+    volumes:
+      - ./monitor.sh:/monitor.sh:ro
+      - ./backups:/backups:ro
+
+volumes:
+  dados:
+  arquivos:

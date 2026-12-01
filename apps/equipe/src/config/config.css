@@ -1,0 +1,288 @@
+/* ---------- Configuração da casa (só o dono) ---------- */
+.config {
+  padding: var(--e-4);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.config .barra-titulo h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.config-menu,
+.config-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.config-lista {
+  margin-top: var(--e-3);
+}
+
+.config-cartao,
+.config-linha {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  text-align: left;
+  cursor: pointer;
+}
+
+.config-menu > li,
+.config-lista > li {
+  border-bottom: 1px solid var(--borda);
+}
+
+.config-menu .config-cartao,
+.config-lista .config-linha {
+  min-height: 56px;
+  padding-inline: var(--e-2);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.config-menu .config-cartao:hover,
+.config-lista .config-linha:hover {
+  background: var(--superficie);
+}
+
+.config-cartao > .icone:first-child {
+  color: var(--destaque);
+}
+
+.config-cartao-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.config-cartao-texto span,
+.config-cartao-texto small,
+.config-linha > small {
+  color: var(--texto-suave);
+  font-size: var(--t-sm);
+  overflow-wrap: anywhere;
+}
+
+.config-linha--inativa {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.config-linha--aberta {
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 1px var(--destaque);
+}
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  margin-top: var(--e-3);
+}
+
+.config-form label:not(.botao) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-1);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.config-form input:not([type='checkbox']),
+.config-form select {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  padding: var(--e-2) var(--e-3);
+  font-size: var(--t-md);
+  font-weight: 400;
+}
+
+.config-check {
+  display: flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  gap: var(--e-2);
+}
+
+.config-form label.config-check {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--e-2);
+  font-weight: 400;
+}
+
+.config-secao {
+  margin-top: var(--e-5);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--borda);
+}
+
+.config-secao h3 {
+  margin: 0 0 var(--e-3);
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-lg);
+}
+
+.config-erro,
+.config-ok {
+  margin: var(--e-2) 0 0;
+  font-size: var(--t-sm);
+}
+
+.config-erro {
+  color: var(--perigo);
+}
+
+.config-ok {
+  color: var(--sucesso);
+}
+
+.config-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.config-acoes .botao {
+  flex: 0 1 auto;
+}
+
+.config-grade-mesas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--e-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--e-3) 0;
+}
+
+.config-logo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+.config-logo img,
+.config-logo-vazio {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  display: grid;
+  place-items: center;
+  font-family: var(--fonte-titulo);
+  font-size: 30px;
+}
+
+.config-logo .botao {
+  cursor: pointer;
+}
+
+/* ---------- Etiquetas: folha A4, 2 colunas x 3 linhas ---------- */
+.etiquetas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8mm;
+}
+
+.etiqueta {
+  break-inside: avoid;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  background: #fff;
+  color: #2b2420;
+  padding: 6mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2mm;
+  text-align: center;
+  min-height: 85mm;
+}
+
+.etiqueta-logo {
+  width: 12mm;
+  height: 12mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.etiqueta-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
+}
+
+.etiqueta-mesa {
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.etiqueta .qr {
+  width: 45mm;
+  height: 45mm;
+}
+
+.etiqueta small {
+  font-size: 11px;
+}
+
+@media print {
+  .topo,
+  .barra-titulo,
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .config {
+    padding: 0;
+    max-width: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+}
+
+.camera-env {
+  margin: 0 0 var(--e-3);
+  padding: var(--e-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie-2);
+  font-size: var(--t-sm);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+@media (max-width: 480px) {
+  .config-form .config-acoes > .botao--primario {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "cardapio-digital",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "dev:api": "pnpm --filter api start:dev",
+    "dev:cliente": "pnpm --filter cliente dev",
+    "garcom": "node apps/api/scripts/garcom.mjs",
+    "dev:equipe": "pnpm --filter equipe dev"
+  }
+}

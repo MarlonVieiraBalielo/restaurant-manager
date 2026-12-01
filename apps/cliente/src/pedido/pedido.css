@@ -1,0 +1,89 @@
+.carrinho-itens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carrinho-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--superficie);
+}
+
+.carrinho-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.carrinho-resumo {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.carrinho-subtotal {
+  font-weight: 700;
+  color: var(--preco);
+}
+
+.carrinho-vazio {
+  color: var(--texto-suave);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.carrinho-total {
+  margin: 8px 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.pedidos-rodadas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.pedidos-rodada-topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.pedidos-status {
+  font-weight: 700;
+}
+
+.pedidos-rodada--na_cozinha .pedidos-status,
+.pedidos-rodada--pronto .pedidos-status,
+.pedidos-rodada--entregue .pedidos-status {
+  color: var(--sucesso, #2e9e5b);
+}
+
+.pedidos-rodada--cancelada {
+  opacity: 0.55;
+}
+
+.pedidos-linha {
+  display: flex;
+  gap: 6px;
+}
+
+.pedidos-qtd {
+  color: var(--texto-suave);
+}
+
+.pedidos-rodada + .pedidos-rodada {
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}

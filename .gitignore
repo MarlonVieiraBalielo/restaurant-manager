@@ -1,0 +1,20 @@
+node_modules
+dist
+coverage
+
+# Arquivos de ambiente (segredos): nunca vão para o git.
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+!.env.*.example
+
+# Arquivos enviados em dev e testes (logo, fotos).
+apps/api/arquivos/
+apps/api/arquivos-teste/
+
+# Backups gerados no servidor (nunca no git).
+deploy/backups/
+
+# Arquivos de trabalho dos agentes de IA (ficam só na máquina, fora do git).

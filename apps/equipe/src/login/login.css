@@ -1,0 +1,14 @@
+.login--equipe h1::before {
+  content: none;
+}
+
+.login--equipe h1 {
+  color: var(--destaque);
+}
+
+.login--equipe form {
+  padding: var(--e-5);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}

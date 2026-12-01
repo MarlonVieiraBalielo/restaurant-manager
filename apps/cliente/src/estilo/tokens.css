@@ -1,0 +1,78 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+/*
+ * Identidade do cardápio: papel creme, texto grafite e vinho nas ações. Fraunces (serifada) nos títulos; Inter no texto.
+ */
+:root {
+  --fundo: #f7f2ea;
+  --papel: #fffdf9;
+  --superficie: #efe7da;
+  --borda: #e2d8c8;
+  --texto: #2b2420;
+  --texto-suave: #6f6358;
+  --texto-apagado: #695d52;
+  --destaque: #8c2f2b;
+  --destaque-escuro: #6e2320;
+  --destaque-texto: #fffdf9;
+  --preco: #2b2420;
+  --preco-fundo: #e6efe3;
+  --promo: #3f6b3a;
+  --selo: #815107;
+  --selo-video: #8c2f2b;
+  --sucesso: #3f6b3a;
+  --raio: 10px;
+  --raio-grande: 16px;
+  --sombra: 0 2px 8px rgb(24 40 30 / 8%);
+  --fonte-titulo: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --fonte-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --alvo-toque: 44px;
+  color-scheme: light;
+  font-family: var(--fonte-texto);
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.icone {
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+
+.aviso-tela {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.aviso-tela button {
+  background: var(--destaque);
+  color: var(--destaque-texto);
+  border: 0;
+  border-radius: var(--raio);
+  padding: 12px 20px;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.story :focus-visible {
+  outline-color: var(--texto);
+}
