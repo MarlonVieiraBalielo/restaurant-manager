@@ -9,6 +9,7 @@ const TIPO: Record<ChamadoEquipe['tipo'], string> = {
   ATENDENTE: 'Cliente chamou',
   CONFIRMAR_RODADA: 'Pedido para confirmar',
   CAMERA: 'Mesa aguardando atendimento (câmera)',
+  SEM_PEDIDO: 'Mesa ocupada sem pedido (câmera)',
 }
 
 export default function ListaChamados({
@@ -50,7 +51,7 @@ export default function ListaChamados({
           <button type="button" className="chamado-abrir" onClick={() => abrir(c)}>
             <span className="chamado-mesa">{`Mesa ${c.mesa.numero}`}</span>
             <span className="chamado-tipo">
-              {c.tipo === 'CAMERA' && <Video size={14} className="icone" aria-hidden="true" />} {TIPO[c.tipo]}
+              {(c.tipo === 'CAMERA' || c.tipo === 'SEM_PEDIDO') && <Video size={14} className="icone" aria-hidden="true" />} {TIPO[c.tipo]}
             </span>
             <span className="chamado-info">
               <span>{haQuanto(c.criadoEm)}</span>

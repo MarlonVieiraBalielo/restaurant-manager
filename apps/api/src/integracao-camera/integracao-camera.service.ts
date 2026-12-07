@@ -12,6 +12,9 @@ import { travarMesa } from '../sessao-mesa/trava';
 import { TempoRealService } from '../tempo-real/tempo-real.service';
 import { gerarChave, hashChave } from './chave';
 
+/** Minutos com gente na mesa e sem pedido até avisar o garçom (igual ao app). */
+export const MINUTOS_SEM_PEDIDO = 10;
+
 export type EventoCamera = {
   mesa: number;
   tipo: 'alerta' | 'atendida' | 'livre';
@@ -63,6 +66,7 @@ export class IntegracaoCameraService {
     if (ocupacao && this.ocupacao.gravar(restauranteId, ocupacao)) {
       this.tempoReal.paraEquipe(restauranteId, 'mesa-mudou', {});
     }
+    if (ocupacao) await this.avisarSemPedido(restauranteId, ocupacao);
     await this.prisma.restaurante.update({
       where: { id: restauranteId },
       data: { cameraVistaEm: new Date() },
@@ -122,6 +126,50 @@ export class IntegracaoCameraService {
     );
     if (criado) await this.chamados.depoisDeAbrir(criado);
     return criado !== null;
+  }
+
+  /**
+   * Gente na mesa há MINUTOS_SEM_PEDIDO e nenhuma rodada: abre um chamado
+   * SEM_PEDIDO (que notifica o celular). Um por conta, mesmo depois de atendido.
+   */
+  private async avisarSemPedido(
+    restauranteId: string,
+    ocupacao: OcupacaoInformada[],
+  ): Promise<void> {
+    const numeros = ocupacao
+      .filter((o) => o.pessoas > 0 && o.tempoSeg >= MINUTOS_SEM_PEDIDO * 60)
+      .map((o) => o.mesa);
+    if (numeros.length === 0) return;
+    const mesas = await this.prisma.mesa.findMany({
+      where: { restauranteId, numero: { in: numeros }, ativa: true },
+      select: { id: true },
+    });
+    for (const { id: mesaId } of mesas) {
+      const criado = await this.prisma.$transaction(async (tx) => {
+        await travarMesa(tx, mesaId);
+        const sessao =
+          (await tx.sessaoMesa.findFirst({
+            where: { mesaId, status: 'ABERTA' },
+            include: { _count: { select: { rodadas: true } } },
+          })) ??
+          (await tx.sessaoMesa.create({
+            data: { restauranteId, mesaId },
+            include: { _count: { select: { rodadas: true } } },
+          }));
+        if (sessao._count.rodadas > 0) return null;
+        const jaAvisou = await tx.chamado.findFirst({
+          where: { sessaoId: sessao.id, tipo: 'SEM_PEDIDO' },
+        });
+        if (jaAvisou) return null;
+        return this.chamados.criar(tx, {
+          restauranteId,
+          mesaId,
+          sessaoId: sessao.id,
+          tipo: 'SEM_PEDIDO',
+        });
+      });
+      if (criado) await this.chamados.depoisDeAbrir(criado);
+    }
   }
 
   /** Resolvido pela própria câmera: não volta para ela (cameraAvisada fica true). */

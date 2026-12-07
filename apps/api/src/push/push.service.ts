@@ -13,6 +13,7 @@ const CORPO_POR_TIPO = {
   ATENDENTE: 'Cliente chamou',
   CONFIRMAR_RODADA: 'Pedido para confirmar',
   CAMERA: 'Mesa aguardando atendimento (câmera)',
+  SEM_PEDIDO: 'Mesa ocupada sem pedido (câmera)',
 } as const;
 
 type MesaPush = { numero: number; token: string };

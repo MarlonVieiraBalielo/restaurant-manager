@@ -131,6 +131,11 @@ export class RodadasService {
         },
         include: COM_ITENS,
       });
+      // Pediu: o aviso de "mesa sem pedido" deixa de fazer sentido.
+      await tx.chamado.updateMany({
+        where: { sessaoId: p.sessao.id, tipo: 'SEM_PEDIDO', status: { not: 'RESOLVIDO' } },
+        data: { status: 'RESOLVIDO', resolvidoEm: agora },
+      });
       const estoque = precisaConfirmar
         ? []
         : await baixarRodada(tx, p.restauranteId, rodada.id, null);

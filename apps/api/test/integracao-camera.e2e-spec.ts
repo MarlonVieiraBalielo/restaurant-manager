@@ -181,6 +181,25 @@ describe('integração câmera', () => {
     expect(mesas.find((m) => m.numero === 6)!.camera).toBeNull();
   });
 
+  it('gente há 10 min sem pedido abre um chamado SEM_PEDIDO, uma vez só', async () => {
+    const enviar = (tempoSeg: number) =>
+      http()
+        .post('/integracao/camera/sincronizar')
+        .set('Authorization', `Bearer ${chave}`)
+        .send({ eventos: [], ocupacao: [{ mesa: 9, pessoas: 2, tempoSeg }, { mesa: 10, pessoas: 1, tempoSeg: 120 }] })
+        .expect(200);
+    await enviar(300);
+    expect((await chamadosAna()).filter((c) => c.tipo === 'SEM_PEDIDO' && c.mesa.numero >= 9)).toEqual([]);
+    await enviar(610);
+    await enviar(640);
+    const avisos = (await chamadosAna()).filter((c) => c.tipo === 'SEM_PEDIDO' && c.mesa.numero >= 9);
+    expect(avisos.map((c) => c.mesa.numero)).toEqual([9]);
+    // Atendido não volta a avisar na mesma conta.
+    await http().post(`/equipe/chamados/${avisos[0].id}/resolver`).set('Cookie', ana).expect(200);
+    await enviar(700);
+    expect((await chamadosAna()).filter((c) => c.tipo === 'SEM_PEDIDO' && c.mesa.numero >= 9)).toEqual([]);
+  });
+
   it('ocupação inválida dá 422', async () => {
     await http()
       .post('/integracao/camera/sincronizar')

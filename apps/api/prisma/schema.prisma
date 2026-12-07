@@ -321,6 +321,8 @@ enum TipoChamado {
   CONFIRMAR_RODADA
   /// A câmera viu a mesa ocupada sem atendimento.
   CAMERA
+  /// A câmera vê gente na mesa há um tempo e ninguém pediu nada.
+  SEM_PEDIDO
 }
 
 enum StatusChamado {

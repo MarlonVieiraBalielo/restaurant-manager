@@ -12,7 +12,7 @@ export type UsuarioEquipe = {
 
 export type ChamadoEquipe = {
   id: string
-  tipo: 'ATENDENTE' | 'CONFIRMAR_RODADA' | 'CAMERA'
+  tipo: 'ATENDENTE' | 'CONFIRMAR_RODADA' | 'CAMERA' | 'SEM_PEDIDO'
   status: 'ABERTO' | 'LIDO' | 'RESOLVIDO'
   mesa: { numero: number; token: string }
   criadoEm: string
