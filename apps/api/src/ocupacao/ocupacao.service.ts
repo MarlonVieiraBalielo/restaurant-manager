@@ -16,6 +16,8 @@ type Leitura = { pessoas: number; desde: number };
 
 /** Sem sincronia por este tempo, a ocupação da câmera deixa de valer. */
 export const VALIDADE_MS = 30_000;
+/** Diferença no início da ocupação que já conta como mudança. */
+const MUDANCA_DESDE_MS = 60_000;
 
 /**
  * Quantas pessoas a câmera vê em cada mesa e desde quando. Fica em memória:
@@ -47,7 +49,10 @@ export class OcupacaoService {
     this.porRestaurante.set(restauranteId, { vistaEm: agora, mesas });
     if (!anterior || anterior.size !== mesas.size) return true;
     for (const [numero, l] of mesas) {
-      if (anterior.get(numero)?.pessoas !== l.pessoas) return true;
+      const antes = anterior.get(numero);
+      if (antes?.pessoas !== l.pessoas) return true;
+      // O início mudou de verdade (não só arredondamento): a tela precisa recalcular.
+      if (Math.abs(antes.desde - l.desde) > MUDANCA_DESDE_MS) return true;
     }
     return false;
   }

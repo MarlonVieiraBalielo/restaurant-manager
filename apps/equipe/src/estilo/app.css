@@ -942,15 +942,17 @@
 /* ---------- Status da mesa (ícone + cor mudam juntos) ---------- */
 .mesa-quadro {
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--e-3);
 }
 
+/* Nome e status nunca espremidos: o selo desce para a linha de baixo. */
 .mesa-texto {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 7rem;
+  min-width: 7rem;
 }
 
 .mesa-cartao .mesa-numero {

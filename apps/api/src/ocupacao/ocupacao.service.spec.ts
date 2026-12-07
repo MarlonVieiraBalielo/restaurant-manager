@@ -24,7 +24,9 @@ describe('OcupacaoService', () => {
     s.gravar('r1', [{ mesa: 3, pessoas: 2, tempoSeg: 10 }], T0);
     expect(s.gravar('r1', [{ mesa: 3, pessoas: 2, tempoSeg: 13 }], T0 + 3000)).toBe(false);
     expect(s.gravar('r1', [{ mesa: 3, pessoas: 3, tempoSeg: 16 }], T0 + 6000)).toBe(true);
-    expect(s.gravar('r1', [], T0 + 9000)).toBe(true);
+    // início recuou 10 min (ex.: a câmera reconheceu quem já estava): avisa
+    expect(s.gravar('r1', [{ mesa: 3, pessoas: 3, tempoSeg: 619 }], T0 + 9000)).toBe(true);
+    expect(s.gravar('r1', [], T0 + 12000)).toBe(true);
   });
 
   it('esquece tudo quando a câmera para de sincronizar', () => {

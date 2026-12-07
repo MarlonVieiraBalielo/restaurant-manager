@@ -42,12 +42,13 @@ export default function TodasMesas() {
                 <span className="mesa-texto">
                   <span className="mesa-numero">{`Mesa ${m.numero}`}</span>
                   <span className="mesa-quem">{m.aberta ? (m.garcomNome ?? 'Sem garçom') : 'Livre'}</span>
+                  {(() => {
+                    const cam = textoCamera(m, agora)
+                    return cam && <span className={`mesa-camera${cam.alerta ? ' mesa-camera--alerta' : ''}`}>{cam.texto}</span>
+                  })()}
                 </span>
                 {m.pendentes > 0 && <span className="selo selo--alerta">{`${m.pendentes} aguardando`}</span>}
-                {(() => {
-                  const cam = textoCamera(m, agora)
-                  return cam && <span className={`mesa-camera${cam.alerta ? ' mesa-camera--alerta' : ''}`}>{cam.texto}</span>
-                })()}
+
               </button>
             </li>
           ))}
