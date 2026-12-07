@@ -29,6 +29,10 @@ export type MesaResumo = {
   pendentes: number
   /** Itens prontos esperando o garçom entregar. */
   prontos: number
+  /** O que a câmera vê agora: pessoas e desde quando (ISO). */
+  camera?: { pessoas: number; desde: string } | null
+  /** Nenhum pedido enviado ainda. */
+  semPedido?: boolean
 }
 
 export type StatusRodada = 'AGUARDANDO_GARCOM' | 'CONFIRMADA' | 'CANCELADA'

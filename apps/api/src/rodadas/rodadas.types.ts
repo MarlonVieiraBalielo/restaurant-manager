@@ -67,6 +67,10 @@ export type MesaResumo = {
   pendentes: number;
   /** Itens prontos esperando o garçom entregar. */
   prontos: number;
+  /** O que a câmera vê agora (null: sem câmera, sem sinal ou mesa vazia). */
+  camera: { pessoas: number; desde: string } | null;
+  /** Nenhum pedido enviado na conta aberta (ou mesa sem conta). */
+  semPedido: boolean;
 };
 
 export const COM_ITENS = {

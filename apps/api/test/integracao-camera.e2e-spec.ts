@@ -157,4 +157,35 @@ describe('integração câmera', () => {
     await sincronizar([{ mesa: 'x', tipo: 'alerta' }]).expect(422);
     await sincronizar([{ mesa: 1, tipo: 'qualquer' }]).expect(422);
   });
+
+  it('ocupação da câmera aparece em Todas as mesas', async () => {
+    await http()
+      .post('/integracao/camera/sincronizar')
+      .set('Authorization', `Bearer ${chave}`)
+      .send({
+        eventos: [],
+        ocupacao: [
+          { mesa: 5, pessoas: 3, tempoSeg: 600 },
+          { mesa: 6, pessoas: 0, tempoSeg: 0 },
+        ],
+      })
+      .expect(200);
+    const mesas = (await http().get('/equipe/mesas').set('Cookie', ana).expect(200))
+      .body as { numero: number; camera: { pessoas: number; desde: string } | null; semPedido: boolean }[];
+    const m5 = mesas.find((m) => m.numero === 5)!;
+    expect(m5.camera?.pessoas).toBe(3);
+    const minutos = (Date.now() - Date.parse(m5.camera!.desde)) / 60_000;
+    expect(minutos).toBeGreaterThan(9.9);
+    expect(minutos).toBeLessThan(10.5);
+    expect(m5.semPedido).toBe(true);
+    expect(mesas.find((m) => m.numero === 6)!.camera).toBeNull();
+  });
+
+  it('ocupação inválida dá 422', async () => {
+    await http()
+      .post('/integracao/camera/sincronizar')
+      .set('Authorization', `Bearer ${chave}`)
+      .send({ eventos: [], ocupacao: [{ mesa: 5, pessoas: -1, tempoSeg: 0 }] })
+      .expect(422);
+  });
 });

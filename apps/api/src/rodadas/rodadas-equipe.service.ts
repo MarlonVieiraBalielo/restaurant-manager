@@ -19,6 +19,7 @@ import {
   validarSelecao,
 } from '../pedidos/preco';
 import { ITEM_NAO_ENCONTRADO, pratoValidado } from '../pedidos/validar-item';
+import { OcupacaoService } from '../ocupacao/ocupacao.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { travarMesa } from '../sessao-mesa/trava';
 import { TempoRealService } from '../tempo-real/tempo-real.service';
@@ -56,6 +57,7 @@ export class RodadasEquipeService {
     private readonly eventos: EventosService,
     private readonly tempoReal: TempoRealService,
     private readonly avisosEstoque: AvisosEstoqueService,
+    private readonly ocupacao: OcupacaoService,
   ) {}
 
   private async nomes(ids: (string | null)[]): Promise<Map<string, string>> {
@@ -89,9 +91,12 @@ export class RodadasEquipeService {
     const nomes = await this.nomes(
       mesas.map((m) => m.sessoes[0]?.garcomId ?? null),
     );
+    const camera = this.ocupacao.ler(usuario.restauranteId);
     return mesas.map((m) => {
       const sessao = m.sessoes[0];
       return {
+        camera: camera.get(m.numero) ?? null,
+        semPedido: (sessao?.rodadas.length ?? 0) === 0,
         numero: m.numero,
         token: m.token,
         aberta: sessao !== undefined,

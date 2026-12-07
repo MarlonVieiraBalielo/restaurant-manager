@@ -549,6 +549,16 @@
   color: var(--texto-suave);
 }
 
+.mesa-camera {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--info);
+}
+
+.mesa-camera--alerta {
+  color: var(--perigo);
+}
+
 .mesa-quadro--livre {
   border-style: dashed;
   background: transparent;

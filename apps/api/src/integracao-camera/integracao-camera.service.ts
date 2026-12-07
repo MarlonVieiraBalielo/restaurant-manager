@@ -3,6 +3,10 @@ import { ChamadosService } from '../chamados/chamados.service';
 import type { ChamadoComMesa } from '../chamados/chamados.service';
 import { exigirDono } from '../equipe/papel';
 import type { UsuarioToken } from '../equipe/equipe.types';
+import {
+  OcupacaoService,
+  type OcupacaoInformada,
+} from '../ocupacao/ocupacao.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { travarMesa } from '../sessao-mesa/trava';
 import { TempoRealService } from '../tempo-real/tempo-real.service';
@@ -20,6 +24,7 @@ export class IntegracaoCameraService {
     private readonly prisma: PrismaService,
     private readonly chamados: ChamadosService,
     private readonly tempoReal: TempoRealService,
+    private readonly ocupacao: OcupacaoService,
   ) {}
 
   // ---------- Configuração (dono) ----------
@@ -53,7 +58,11 @@ export class IntegracaoCameraService {
   async sincronizar(
     restauranteId: string,
     eventos: EventoCamera[],
+    ocupacao?: OcupacaoInformada[],
   ): Promise<{ atendidas: number[] }> {
+    if (ocupacao && this.ocupacao.gravar(restauranteId, ocupacao)) {
+      this.tempoReal.paraEquipe(restauranteId, 'mesa-mudou', {});
+    }
     await this.prisma.restaurante.update({
       where: { id: restauranteId },
       data: { cameraVistaEm: new Date() },

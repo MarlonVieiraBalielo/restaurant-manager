@@ -26,6 +26,17 @@ const sincroniaSchema = z.object({
       }),
     )
     .max(200),
+  /** Foto atual: pessoas em cada mesa e há quanto tempo (mais antiga). */
+  ocupacao: z
+    .array(
+      z.object({
+        mesa: z.number().int().min(1).max(999),
+        pessoas: z.number().int().min(0).max(100),
+        tempoSeg: z.number().min(0).max(86400),
+      }),
+    )
+    .max(200)
+    .optional(),
 });
 
 /** Chamado pelo PC da câmera (ai-cam-map) a cada poucos segundos. */
@@ -38,8 +49,8 @@ export class IntegracaoCameraController {
   @Post('sincronizar')
   @HttpCode(200)
   sincronizar(@Req() req: RequisicaoCamera, @Body() corpo: unknown) {
-    const { eventos } = lerCorpo(sincroniaSchema, corpo);
-    return this.integracao.sincronizar(req.restauranteId, eventos);
+    const { eventos, ocupacao } = lerCorpo(sincroniaSchema, corpo);
+    return this.integracao.sincronizar(req.restauranteId, eventos, ocupacao);
   }
 }
 
